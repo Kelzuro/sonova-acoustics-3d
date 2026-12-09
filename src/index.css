@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-alabaster: #F3F1EC;
+  --color-stone: #E7E3DA;
+  --color-carbon: #121316;
+  --color-cobalt: #1A4BFF;
+  --color-vermilion: #FF4D28;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-display);
+    background-color: #F3F1EC;
+    color: #121316;
+  }
+}
+
+/* Custom precision range slider */
+input[type="range"].sonova-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(18, 19, 22, 0.14);
+  outline: none;
+}
+
+input[type="range"].sonova-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1A4BFF;
+  border: 3px solid #F3F1EC;
+  box-shadow: 0 2px 8px rgba(26, 75, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].sonova-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Subtle dot-grid engineering surface */
+.swiss-grid-bg {
+  background-image: radial-gradient(rgba(18, 19, 22, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
